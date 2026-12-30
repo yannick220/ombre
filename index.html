@@ -135,7 +135,7 @@ void main(){vec2 s=gl_FragCoord.xy/R;s.y=1.-s.y;float as=R.x/R.y;vec2 p=K+(s-A)*
  /* bancs de brume */
  float br=smoothstep(.50,.80,fb(p*2.1+vec2(T*.045,T*.008)))*.5;c=mix(c,mix(P,vec3(.90,.925,.94),g2),br*(.35+.65*(1.-Z))*(1.-smoothstep(.34,.0,length((s-Q)*vec2(as,1.)))));
  float gr=(g1-.5)*.34;float ve=max(max(V.x*smoothstep(.60,.30,s.x+gr),V.y*smoothstep(.56,.24,s.y+gr)),V.z*smoothstep(.38,.62,s.y+gr*.6));c=mix(c,P,ve);
- /* la brume s'écarte autour du curseur */float cu=length((s-Q)*vec2(as,1.));float ec=smoothstep(.30,.0,cu+(g2-.5)*.16);float q=fb(s*vec2(as,1.)*2.4+vec2(T*.06,-T*.03));float mm=smoothstep(q-.16,q+.16,M*1.34-.17-ec*.75*step(M,.97));vec3 mc=mix(P,vec3(.87,.905,.925),smoothstep(.45,.8,g2)*.55*(1.-V.x*.6));c=mix(c,mix(mc,P,smoothstep(.75,1.,M)),mm);
+ /* la brume s'écarte autour du curseur */float cu=length((s-Q)*vec2(as,1.));float ec=smoothstep(.30,.0,cu+(g2-.5)*.16);float q=fb(s*vec2(as,1.)*2.4+vec2(T*.06,-T*.03));float mm=smoothstep(q-.16,q+.16,M*1.34-.17-ec*.75*step(M,.6));vec3 mc=mix(P,vec3(.87,.905,.925),smoothstep(.45,.8,g2)*.55*(1.-V.x*.6));c=mix(c,mix(mc,P,smoothstep(.75,1.,M)),mm);
  gl_FragColor=vec4(c,1.);}
 </script>
 <script>
@@ -313,7 +313,7 @@ $('#raz').onclick=()=>versY(0);
 let clef=null;const u8=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u},netc=s=>maj(s.toLowerCase()).replace(/[^a-z0-9]/g,'');
 const SUB=!!(window.crypto&&crypto.subtle);const dechiffre=async(k,u)=>!SUB?COFFRE.ouvre(k,u):crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12));
 /* rend vrai si le code ouvre, faux sinon ; lève une erreur si les textes manquent (le code est fourni par la page) */
-async function essaie(c){if(!window.LEX)await script('textes.js?v=6cf0d4ac');const SEL=new TextEncoder().encode('kaietuk-potaro-1'),mt=new TextEncoder().encode(netc(c));if(!SUB||!window.DecompressionStream)await script('lib/coffre.js');
+async function essaie(c){if(!window.LEX)await script('textes.js?v=2b81b3eb');const SEL=new TextEncoder().encode('kaietuk-potaro-1'),mt=new TextEncoder().encode(netc(c));if(!SUB||!window.DecompressionStream)await script('lib/coffre.js');
  const k=SUB?await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:SEL,iterations:600000},await crypto.subtle.importKey('raw',mt,'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']):await COFFRE.cle(mt,SEL,600000);
  let g;try{g=await dechiffre(k,u8(LEX))}catch(e){return false}
  const D=JSON.parse(window.DecompressionStream?await new Response(new Blob([g]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(COFFRE.gunzip(new Uint8Array(g))));for(const n of N){n.p=D[n.t];n.q=D['#']}clef=k;return true}
