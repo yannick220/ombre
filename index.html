@@ -295,7 +295,7 @@ $('#raz').onclick=()=>versY(0);
 let clef=null;const u8=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u},netc=s=>maj(s.toLowerCase()).replace(/[^a-z0-9]/g,'');
 const SUB=!!(window.crypto&&crypto.subtle);const dechiffre=async(k,u)=>!SUB?COFFRE.ouvre(k,u):crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12));
 /* rend vrai si le code ouvre, faux sinon ; lève une erreur si les textes manquent (le code est fourni par la page) */
-async function essaie(c){if(!window.LEX)await script('textes.js?v=a801f50e');const SEL=new TextEncoder().encode('kaietuk-potaro-1'),mt=new TextEncoder().encode(netc(c));if(!SUB||!window.DecompressionStream)await script('lib/coffre.js');
+async function essaie(c){if(!window.LEX)await script('textes.js?v=d29ce664');const SEL=new TextEncoder().encode('kaietuk-potaro-1'),mt=new TextEncoder().encode(netc(c));if(!SUB||!window.DecompressionStream)await script('lib/coffre.js');
  const k=SUB?await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:SEL,iterations:600000},await crypto.subtle.importKey('raw',mt,'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']):await COFFRE.cle(mt,SEL,600000);
  let g;try{g=await dechiffre(k,u8(LEX))}catch(e){return false}
  const D=JSON.parse(window.DecompressionStream?await new Response(new Blob([g]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(COFFRE.gunzip(new Uint8Array(g))));for(const n of N){n.p=D[n.t];n.q=D['#']}clef=k;return true}
