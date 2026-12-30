@@ -12,7 +12,7 @@ const li=document.createElement('canvas');li.width=64;li.height=4;{const x=li.ge
 const tr=(rx,ry,rot)=>{const t=new T.CanvasTexture(li);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.rotation=rot;return M({map:t})};
 const bl=M({color:PAP}),bloc=add(new T.BoxGeometry(w-.05,h-.07,e-.08),[tr(1,14,0),bl,tr(14,1,Math.PI/2),tr(14,1,Math.PI/2),bl.clone(),bl],G,-.01,0,-.018);
 {const t=bloc.material[0].map;t.repeat.set(1.6,1);bloc.material[2].map.rotation=bloc.material[3].map.rotation=Math.PI/2;bloc.material[2].map.repeat.set(1.6,1);bloc.material[3].map.repeat.set(1.6,1)}
-const rc=tx('img/recto-3.webp'),vs=tx('img/verso.webp'),ds=tx('img/dos.webp'),B=x=>new T.MeshBasicMaterial(x),cr=B({color:0xfaf5f0});
+const rc=tx('img/recto-4.webp'),vs=tx('img/verso.webp'),ds=tx('img/dos.webp'),B=x=>new T.MeshBasicMaterial(x),cr=B({color:0xfaf5f0});
 add(new T.BoxGeometry(w,h,.022),[cr,cr,cr,cr,cr,B({map:vs})],G,0,0,-e/2);add(new T.BoxGeometry(.022,h,e+.02),[cr,B({map:ds}),cr,cr,cr,cr],G,-w/2,0,0);
 const CO=new T.Group();CO.position.set(-w/2,0,e/2);G.add(CO);add(new T.BoxGeometry(w,h,.022),[cr,cr,cr,cr,B({map:rc}),B({color:0xf3ecdd})],CO,w/2,0,.004);
 /* à la porte : une page de titre et des feuilles souples qui tournent */
